@@ -20,7 +20,7 @@ namespace GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDep
 
         [Display(Name = "مبلغ کل فاکتور")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int Price { get; set; }
+        public long Price { get; set; }
 
 
         [Display(Name = "نام پیک")]

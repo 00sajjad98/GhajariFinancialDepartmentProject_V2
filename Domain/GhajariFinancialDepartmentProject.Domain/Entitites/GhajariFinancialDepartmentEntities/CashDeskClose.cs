@@ -9,32 +9,32 @@ namespace GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDep
 
         [Display(Name = "عدد اول")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int AdadAval { get; set; }
+        public long AdadAval { get; set; }
 
 
         [Display(Name = "جمع کل دریافتی ها")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int TotalReciveMoney { get; set; }
+        public long TotalReciveMoney { get; set; }
 
 
         [Display(Name = "جمع کل پرداختی ها")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int TotalPayMoney { get; set; }
+        public long TotalPayMoney { get; set; }
 
 
         [Display(Name = "عدد اول مهنای دریافتی ها و پرداختی ها")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int Difference { get; set; }
+        public long Difference { get; set; }
 
 
         [Display(Name = "میزان پول نقد")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int AmountCashMoney { get; set; }
+        public long AmountCashMoney { get; set; }
 
 
         [Display(Name = "نتیجه")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int Result { get; set; }
+        public long Result { get; set; }
 
 
         [Display(Name = "نهایی شده؟")]

@@ -9,7 +9,7 @@ namespace GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDep
 
         [Display(Name = "میزان دریافتی پول")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int AmountMoney { get; set; }
+        public long AmountMoney { get; set; }
 
 
         [Display(Name = "توضیحات")]

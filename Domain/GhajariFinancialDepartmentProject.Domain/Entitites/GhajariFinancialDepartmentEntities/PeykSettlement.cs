@@ -35,37 +35,37 @@ namespace GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDep
 
         [Display(Name = "جمع کل فاکتور های سپیدز")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int TotalSepidzFactor { get; set; }
+        public long TotalSepidzFactor { get; set; }
 
 
         [Display(Name = "جمع کل دستگاه پز")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int TotalPOSMachine { get; set; }
+        public long TotalPOSMachine { get; set; }
 
 
         [Display(Name = "جمع کل آنلاین")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int TotalOnlinePayment { get; set; }
+        public long TotalOnlinePayment { get; set; }
 
 
         [Display(Name = "جمع کل واریزی ها")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int TotalVariziPayment { get; set; }
+        public long TotalVariziPayment { get; set; }
 
 
         [Display(Name = "جمع کل تسویه برای فردا")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int TotalNextDayPayment { get; set; }
+        public long TotalNextDayPayment { get; set; }
 
 
         [Display(Name = "جمع کل دریافت بدهی")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int TotalReviceMoney { get; set; }
+        public long TotalReviceMoney { get; set; }
 
 
         [Display(Name = "جمع کل پرداخت بدهی")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int TotalPayMoney { get; set; }
+        public long TotalPayMoney { get; set; }
 
 
         [Display(Name = "نام تسویه کننده")]
@@ -75,55 +75,55 @@ namespace GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDep
 
         [Display(Name = "مبلغ ناهار")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int HaveALunch { get; set; }
+        public long HaveALunch { get; set; }
 
 
         [Display(Name = "مبلغ کرایه")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int AmountFare { get; set; }
+        public long AmountFare { get; set; }
 
 
         [Display(Name = "مبلغ خرید برای رستوران")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int AmountOfBuy { get; set; }
+        public long AmountOfBuy { get; set; }
 
 
         [Display(Name = "فاکتور هایی که پرسنلی هستند")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int AmountOfPersonalityFish { get; set; }
+        public long AmountOfPersonalityFish { get; set; }
 
 
         [Display(Name = "دریافت بدهی از پیک")]
-        public int PeykDebtRecive { get; set; }
+        public long PeykDebtRecive { get; set; }
 
 
         [Display(Name = "پرداخت بدهی به پیک")]
-        public int PeykDebtPayment { get; set; }
+        public long PeykDebtPayment { get; set; }
 
 
         [Display(Name = "انعام پیک")]
-        public int PeykTip { get; set; }
+        public long PeykTip { get; set; }
 
 
         [Display(Name = "اضافه داد")]
-        public int OverPay { get; set; }
+        public long OverPay { get; set; }
 
 
         [Display(Name = "میزان پول نقد")]
-        public int AmountCash { get; set; }
+        public long AmountCash { get; set; }
 
 
         [Display(Name = "جمع بدهکاری مشتری")]
-        public int TotalCustomerDebt { get; set; }
+        public long TotalCustomerDebt { get; set; }
 
 
         [Display(Name = "جمع طلبکار شدن مشتری")]
-        public int TotalCustomerCreditor { get; set; }
+        public long TotalCustomerCreditor { get; set; }
 
 
         [Display(Name = "نتیجه")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int Result { get; set; }
+        public long Result { get; set; }
 
         #endregion
 

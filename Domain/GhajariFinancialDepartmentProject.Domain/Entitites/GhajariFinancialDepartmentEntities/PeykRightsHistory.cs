@@ -10,8 +10,8 @@ namespace GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDep
         public string PeykId { get; set; }
         public DateTime StartedDate { get; set; }
         public DateTime EndedDate { get; set; }
-        public int AmountPayment { get; set; }
-        public int Diffrence { get; set; }
+        public long AmountPayment { get; set; }
+        public long Diffrence { get; set; }
 
         #endregion
 

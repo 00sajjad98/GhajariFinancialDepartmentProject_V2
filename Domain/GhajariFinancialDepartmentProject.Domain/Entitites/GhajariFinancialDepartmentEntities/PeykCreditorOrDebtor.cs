@@ -15,7 +15,7 @@ namespace GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDep
 
         [Display(Name = "مقدار")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int Amount { get; set; }
+        public long Amount { get; set; }
 
 
         [Display(Name = "توضیحات")]

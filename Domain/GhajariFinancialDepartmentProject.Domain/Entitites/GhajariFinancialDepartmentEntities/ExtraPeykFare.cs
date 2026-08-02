@@ -9,7 +9,7 @@ namespace GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDep
 
         public string PeykId { get; set; }
         public string PeykName { get; set; }
-        public int Amount { get; set; }
+        public long Amount { get; set; }
         public bool GetIt { get; set; }
 
         #endregion

@@ -15,7 +15,7 @@ namespace GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDep
 
         [Display(Name = "میزان پرداخت شده")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public int AmountPayment { get; set; }
+        public long AmountPayment { get; set; }
 
 
         [Display(Name = "تاریخ شمسی")]
