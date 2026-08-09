@@ -1,6 +1,6 @@
 ﻿namespace GhajariFinancialDepartmentProject.Domain.Entitites.Piaz
 {
-public class PiazDelivers
+    public class PiazDelivers
     {
         public int DelivererID { get; set; }
         public string DelivererName { get; set; }
@@ -8,6 +8,6 @@ public class PiazDelivers
         public bool Enabled { get; set; }
         public string Sepidz { get; set; }
         public string EatingFood { get; set; }
- 
+
     }
 }

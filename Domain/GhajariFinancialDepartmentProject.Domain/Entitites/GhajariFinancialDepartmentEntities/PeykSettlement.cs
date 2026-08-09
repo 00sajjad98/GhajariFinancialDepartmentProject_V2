@@ -75,7 +75,7 @@ namespace GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDep
 
         [Display(Name = "مبلغ ناهار")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "{0} باید مقدار دهی شود")]
-        public long HaveALunch { get; set; }
+        public int HaveALunch { get; set; }
 
 
         [Display(Name = "مبلغ کرایه")]

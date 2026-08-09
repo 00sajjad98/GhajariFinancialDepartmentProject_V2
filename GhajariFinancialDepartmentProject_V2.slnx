@@ -1,7 +1,7 @@
 <Solution>
   <Folder Name="/SRC/" />
   <Folder Name="/SRC/Api/">
-    <Project Path="Api/GhajariFinancialDepartmentProject.Api/GhajariFinancialDepartmentProject.Api.csproj" />
+    <Project Path="Api/GhajariFinancialDepartmentProject.Api/GhajariFinancialDepartmentProject.Api.csproj" Id="0e39d914-be5e-4fa2-8a41-5363921f96ff" />
   </Folder>
   <Folder Name="/SRC/Application/">
     <Project Path="Application/GhajariFinancialDepartmentProject.Application/GhajariFinancialDepartmentProject.Application.csproj" />

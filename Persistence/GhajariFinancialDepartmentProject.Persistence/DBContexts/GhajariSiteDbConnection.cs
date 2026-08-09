@@ -12,7 +12,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.DBContexts
         #region DbSets
 
         public virtual DbSet<DelivererInDates> DelivererSepidzs { get; set; }
-        public virtual DbSet<Deliverers> Deliverers { get; set; } 
+        public virtual DbSet<Deliverers> Deliverers { get; set; }
         #endregion
 
     }

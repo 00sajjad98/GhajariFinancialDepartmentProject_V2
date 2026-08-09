@@ -2,7 +2,7 @@
 
 namespace GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDepartmentEntities
 {
-	public class Role : IdentityRole
-	{
-	}
+    public class Role : IdentityRole
+    {
+    }
 }
