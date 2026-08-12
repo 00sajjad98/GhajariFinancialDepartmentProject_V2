@@ -1,5 +1,27 @@
-﻿using GhajariFinancialDepartmentProject.Persistence.DBContexts;
+﻿using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.AdadAvalService;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.CashDeskService;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.DepositPaymentServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.KadriServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PayOrReciveMoneyServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PermissionConnectedTogetherService;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PermissionDetailServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykDebtorOrCreditorServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykSettlementService;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PiazServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.UserPermissionServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.AdadAvalService;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.ChashDeskService;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.DepositPaymentServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.KadriServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.PayOrReciveMoneyServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.PermissionConnectedTogetherServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.PermissionDetailServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykDebtorOrCreditorServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlementService;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.PiazServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.UserPermissionServices;
 using Microsoft.EntityFrameworkCore;
+using GhajariFinancialDepartmentProject.Persistence.DBContexts;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -23,6 +45,20 @@ namespace GhajariFinancialDepartmentProject.Persistence.IOC
             {
                 option.UseSqlServer(configuration.GetConnectionString("GhajariSiteConnection"));
             });
+
+            services.AddScoped<IAdadAvalService, AdadAvalService>();
+            services.AddScoped<IChashDeskService, ChashDeskService>();
+            services.AddScoped<IDepositPaymentService, DepositPaymentService>();
+            services.AddScoped<IKadriService, KadriService>();
+            services.AddScoped<IPayOrReciveMoneyService, PayOrReciveMoneyService>();
+            services.AddScoped<IPermissionConnectedTogetherService, PermissionConnectedTogetherService>();
+            services.AddScoped<IPermissionDetailService, PermissionDetailService>();
+            services.AddScoped<IPeykDebtorOrCreditor,PeykDebtorOrCreditor>();
+            services.AddScoped<IPeykSettlementService, PeykSettlementService>();
+            services.AddScoped<ICustomerFromPiazService, CustomerFromPiazService>();
+            services.AddScoped<IDeliverersService, DeliverersService>();
+            services.AddScoped<IOrdersFromPiazService, OrdersFromPiazService>();
+            services.AddScoped<IUserPermissionService, UserPermissionService>();
 
             return services;
         }

@@ -1,3 +1,4 @@
+using GhajariFinancialDepartmentProject.Infrastructure.IOC;
 using GhajariFinancialDepartmentProject.Persistence.IOC;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddPersistenceServices(builder.Configuration);
+builder.Services.AddInfrastructureServices(builder.Configuration);
 
 var app = builder.Build();
 
