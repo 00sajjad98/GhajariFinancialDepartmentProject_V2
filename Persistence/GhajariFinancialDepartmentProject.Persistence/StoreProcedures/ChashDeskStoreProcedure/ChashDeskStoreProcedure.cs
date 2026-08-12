@@ -40,6 +40,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.StoreProcedures.ChashDes
 			                     ELSE IF(@Number_Of_Query = 4) BEGIN UPDATE CashDeskCloses SET  Id=@Id,DateCreated=@DateCreated,DateModified=@DateModified,IsHide=@IsHide,DateOfHiding=@DateOfHiding,CreatedDataBy=@CreatedDataBy,ModifiedDataBy=@ModifiedDataBy,FirstExtraProperty=@FirstExtraProperty,SecondExtraProperty=@SecondExtraProperty,ThirdExtraProperty=@ThirdExtraProperty,FourthExtraProperty=@FourthExtraProperty,FifthExtraProperty=@FifthExtraProperty,AdadAval=@AdadAval,TotalReciveMoney=@TotalReciveMoney,TotalPayMoney = @TotalPayMoney ,Difference = @Difference ,AmountCashMoney=@AmountCashMoney  ,Result=@Result,IsFinal=@IsFinal,PersianDate=@PersianDate WHERE Id=@Id END
 			                     ELSE IF(@Number_Of_Query = 5) BEGIN DELETE FROM CashDeskCloses WHERE  Id=@Id END
 								 ELSE IF(@Number_Of_Query = 6) BEGIN SELECT TOP 1 * FROM CashDeskCloses WHERE IsHide = 'false' ORDER BY DateCreated desc END
+								 ELSE IF(@Number_Of_Query = 7) BEGIN SELECT TOP 2 * FROM CashDeskCloses WHERE IsHide = 'false' ORDER BY DateCreated desc END
 
 			                        ");
         }
