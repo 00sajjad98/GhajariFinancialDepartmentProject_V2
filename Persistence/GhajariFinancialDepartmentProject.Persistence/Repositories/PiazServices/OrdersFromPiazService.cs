@@ -71,6 +71,20 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PiazService
                 }
             }
         }
-    
+
+        public async Task<long> GetAllOrdersWithoutTaxForThisDateFromPiazShops(string date)
+        {
+            try
+            {
+                List<PiazShops> shops =await GetAllOrdersForThisDateFromPiazShops(date);
+                long totalSales = shops.Sum(e => e.RoundedWithDeliveryPrice);
+                long totalTaxes = shops.Sum(e => e.VAT);
+                return totalSales - totalTaxes;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
     }
 }

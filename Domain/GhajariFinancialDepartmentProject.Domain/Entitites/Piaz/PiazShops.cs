@@ -21,6 +21,7 @@
         public string Description { get; set; }
         public int ShopSts { get; set; }
         public int ShopType { get; set; }
+        public bool OnlinePay { get; set; }
 
         #endregion
     }
