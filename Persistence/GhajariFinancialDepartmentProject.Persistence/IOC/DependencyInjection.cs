@@ -1,5 +1,6 @@
 ﻿using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.AdadAvalService;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.CashDeskService;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.CustomerDebtReciveService;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Deposit;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.DepositPaymentServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.KadriServices;
@@ -14,6 +15,7 @@ using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.UserPe
 using GhajariFinancialDepartmentProject.Persistence.DBContexts;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.AdadAvalService;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.ChashDeskService;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.CustomerDebtReciveServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.Deposit;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.DepositPaymentServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.KadriServices;
@@ -65,6 +67,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.IOC
             services.AddScoped<IUserPermissionService, UserPermissionService>();
             services.AddScoped<IDepositService, DepositService>();
             services.AddScoped<IPersonalityFactors, PersonalityFactorService>();
+            services.AddScoped<ICustomerDebtReciveService, CustomerDebtReciveService>();
 
             return services;
         }
