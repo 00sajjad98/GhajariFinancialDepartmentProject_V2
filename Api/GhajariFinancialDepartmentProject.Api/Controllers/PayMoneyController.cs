@@ -2,7 +2,6 @@
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PayOrReciveMoneyServices;
 using GhajariFinancialDepartmentProject.Domain.DTOs.PayOrReciveMoney;
 using GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDepartmentEntities;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GhajariFinancialDepartmentProject.Api.Controllers
@@ -19,7 +18,6 @@ namespace GhajariFinancialDepartmentProject.Api.Controllers
             _payOrReciveMoneyService = payOrReciveMoneyService;
             _receivceDapperGenericRepository = receivceDapperGenericRepository;
         }
-
 
         #region [HTTP Get Index Method]
 

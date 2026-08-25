@@ -27,6 +27,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PayOrRecive
             _dateTimeConverter = dateTimeConverter;
         }
 
+
         public async Task<List<ReceivceOrPayMoney>> GetAllPaysForToday()
         {
             try
@@ -42,23 +43,6 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PayOrRecive
                 throw new Exception(exception.Message);
             }
         }
-
-        public async Task<List<ReceivceOrPayMoney>> GetAllRecivesForToday()
-        {
-            try
-            {
-                using (DbConnection = new SqlConnection(_connectionString))
-                {
-                    var time = DateTime.Now.ToString("yyyy-MM-dd");
-                    return DbConnection.QueryAsync<ReceivceOrPayMoney>("ReciveOrPayMoneyStoreProcedure", param: new { @Number_Of_Query = 7, @DateCreated = time }, commandType: CommandType.StoredProcedure).Result.ToList();
-                }
-            }
-            catch (Exception exception)
-            {
-                throw new Exception(exception.Message);
-            }
-        }
-
         public async Task<PayOrReciveMoneyDto> CreatePayMoney(PayOrReciveMoneyDto payOrReciveMoneyDto)
         {
             DynamicParameters dynamicParametersForDepositPayment = new DynamicParameters();
@@ -72,13 +56,12 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PayOrRecive
             dynamicParametersForDepositPayment.Add("@ModifiedDataBy", (string.IsNullOrEmpty(ClaimsPrincipal.Current.Identity.Name)) ? "NotRegisterUser" : ClaimsPrincipal.Current.Identity.Name);
             dynamicParametersForDepositPayment.Add("@AmountMoney", Convert.ToInt64(payOrReciveMoneyDto.AmountMoney.Replace(",", "")));
             dynamicParametersForDepositPayment.Add("@Description", payOrReciveMoneyDto.Description);
-            dynamicParametersForDepositPayment.Add("@PersianDate",_dateTimeConverter.ConvertEnglishDateToPersianDate(DateTime.Now);
+            dynamicParametersForDepositPayment.Add("@PersianDate",_dateTimeConverter.ConvertEnglishDateToPersianDate(DateTime.Now));
             dynamicParametersForDepositPayment.Add("@IsRecive", false);
             dynamicParametersForDepositPayment.Add("@FirstExtraProperty", payOrReciveMoneyDto.IsCashe);
             await _receivceOrPayMoneyRepository.InsertEntityAsync("ReciveOrPayMoneyStoreProcedure", dynamicParametersForDepositPayment);
             return payOrReciveMoneyDto;
         }
-
         public async Task<PayOrReciveMoneyDto> EditPayMoney(PayOrReciveMoneyDto payOrReciveMoneyDto)
         {
             ReceivceOrPayMoney pay = await _receivceOrPayMoneyRepository.GetEntityByIdAsync<ReceivceOrPayMoney>("ReciveOrPayMoneyStoreProcedure", payOrReciveMoneyDto.PayId);
@@ -104,7 +87,6 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PayOrRecive
             await _receivceOrPayMoneyRepository.UpdateEntityAsync("ReciveOrPayMoneyStoreProcedure", dynamicParametersForDepositPayment);
             return payOrReciveMoneyDto;
         }
-
         public async Task<PayOrReciveMoneyDto> DeletePayMoney(PayOrReciveMoneyDto payOrReciveMoneyDto)
         {
             ReceivceOrPayMoney pay = await _receivceOrPayMoneyRepository.GetEntityByIdAsync<ReceivceOrPayMoney>("ReciveOrPayMoneyStoreProcedure", payOrReciveMoneyDto.PayId);
@@ -127,6 +109,81 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PayOrRecive
                 dynamicParametersForDepositPayment.Add("@SecondExtraProperty", payOrReciveMoneyDto.IsCashe);
                 dynamicParametersForDepositPayment.Add("@ThirdExtraProperty", payOrReciveMoneyDto.IsCashe);
             }
+            await _receivceOrPayMoneyRepository.UpdateEntityAsync("ReciveOrPayMoneyStoreProcedure", dynamicParametersForDepositPayment);
+            return payOrReciveMoneyDto;
+        }
+
+        public async Task<List<ReceivceOrPayMoney>> GetAllRecivesForToday()
+        {
+            try
+            {
+                using (DbConnection = new SqlConnection(_connectionString))
+                {
+                    var time = DateTime.Now.ToString("yyyy-MM-dd");
+                    return DbConnection.QueryAsync<ReceivceOrPayMoney>("ReciveOrPayMoneyStoreProcedure", param: new { @Number_Of_Query = 7, @DateCreated = time }, commandType: CommandType.StoredProcedure).Result.ToList();
+                }
+            }
+            catch (Exception exception)
+            {
+                throw new Exception(exception.Message);
+            }
+        }
+        public async Task<PayOrReciveMoneyDto> CreateReciveMoney(PayOrReciveMoneyDto payOrReciveMoneyDto)
+        {
+            DynamicParameters dynamicParametersForDepositPayment = new DynamicParameters();
+            dynamicParametersForDepositPayment.Add("@Number_Of_Query", 3);
+            dynamicParametersForDepositPayment.Add("@Id", Guid.NewGuid().ToString());
+            dynamicParametersForDepositPayment.Add("@DateCreated", DateTime.Now);
+            dynamicParametersForDepositPayment.Add("@DateModified", DateTime.Now);
+            dynamicParametersForDepositPayment.Add("@IsHide", "false");
+            dynamicParametersForDepositPayment.Add("@DateOfHiding", "");
+            dynamicParametersForDepositPayment.Add("@CreatedDataBy", (string.IsNullOrEmpty(ClaimsPrincipal.Current.Identity.Name)) ? "NotRegisterUser" : ClaimsPrincipal.Current.Identity.Name);
+            dynamicParametersForDepositPayment.Add("@ModifiedDataBy", (string.IsNullOrEmpty(ClaimsPrincipal.Current.Identity.Name)) ? "NotRegisterUser" : ClaimsPrincipal.Current.Identity.Name);
+            dynamicParametersForDepositPayment.Add("@AmountMoney",Convert.ToInt64(payOrReciveMoneyDto.AmountMoney.Replace(",", "")));
+            dynamicParametersForDepositPayment.Add("@Description",payOrReciveMoneyDto.Description);
+            dynamicParametersForDepositPayment.Add("@PersianDate", _dateTimeConverter.ConvertEnglishDateToPersianDate(DateTime.Now));
+            dynamicParametersForDepositPayment.Add("@IsRecive", true);
+            dynamicParametersForDepositPayment.Add("@FirstExtraProperty",payOrReciveMoneyDto.IsCashe);
+            await _receivceOrPayMoneyRepository.InsertEntityAsync("ReciveOrPayMoneyStoreProcedure", dynamicParametersForDepositPayment);
+            return payOrReciveMoneyDto;
+        }
+        public async Task<PayOrReciveMoneyDto> EditReciveMoney(PayOrReciveMoneyDto payOrReciveMoneyDto)
+        {
+            ReceivceOrPayMoney receivce = await _receivceOrPayMoneyRepository.GetEntityByIdAsync<ReceivceOrPayMoney>("ReciveOrPayMoneyStoreProcedure", payOrReciveMoneyDto.PayId);
+            DynamicParameters dynamicParametersForDepositPayment = new DynamicParameters();
+            dynamicParametersForDepositPayment.Add("@Number_Of_Query", 4);
+            dynamicParametersForDepositPayment.Add("@Id", receivce.Id);
+            dynamicParametersForDepositPayment.Add("@DateCreated", receivce.DateCreated);
+            dynamicParametersForDepositPayment.Add("@DateModified", DateTime.Now);
+            dynamicParametersForDepositPayment.Add("@IsHide", "false");
+            dynamicParametersForDepositPayment.Add("@DateOfHiding", "");
+            dynamicParametersForDepositPayment.Add("@CreatedDataBy", receivce.CreatedDataBy);
+            dynamicParametersForDepositPayment.Add("@ModifiedDataBy", (string.IsNullOrEmpty(ClaimsPrincipal.Current.Identity.Name)) ? "NotRegisterUser" : ClaimsPrincipal.Current.Identity.Name);
+            dynamicParametersForDepositPayment.Add("@AmountMoney", Convert.ToInt64(payOrReciveMoneyDto.AmountMoney.Replace(",", "")));
+            dynamicParametersForDepositPayment.Add("@Description",payOrReciveMoneyDto.Description);
+            dynamicParametersForDepositPayment.Add("@PersianDate", receivce.PersianDate);
+            dynamicParametersForDepositPayment.Add("@IsRecive", true);
+            dynamicParametersForDepositPayment.Add("@FirstExtraProperty", payOrReciveMoneyDto.IsCashe);
+            await _receivceOrPayMoneyRepository.UpdateEntityAsync("ReciveOrPayMoneyStoreProcedure", dynamicParametersForDepositPayment);
+            return payOrReciveMoneyDto;
+        }
+        public async Task<PayOrReciveMoneyDto> DeleteReciveMoney(PayOrReciveMoneyDto payOrReciveMoneyDto)
+        {
+            ReceivceOrPayMoney receivce = await _receivceOrPayMoneyRepository.GetEntityByIdAsync<ReceivceOrPayMoney>("ReciveOrPayMoneyStoreProcedure", payOrReciveMoneyDto.PayId);
+            DynamicParameters dynamicParametersForDepositPayment = new DynamicParameters();
+            dynamicParametersForDepositPayment.Add("@Number_Of_Query", 4);
+            dynamicParametersForDepositPayment.Add("@Id", receivce.Id);
+            dynamicParametersForDepositPayment.Add("@DateCreated", receivce.DateCreated);
+            dynamicParametersForDepositPayment.Add("@DateModified", DateTime.Now);
+            dynamicParametersForDepositPayment.Add("@IsHide", "True");
+            dynamicParametersForDepositPayment.Add("@DateOfHiding",DateTime.Now);
+            dynamicParametersForDepositPayment.Add("@CreatedDataBy", receivce.CreatedDataBy);
+            dynamicParametersForDepositPayment.Add("@ModifiedDataBy", (string.IsNullOrEmpty(ClaimsPrincipal.Current.Identity.Name)) ? "NotRegisterUser" : ClaimsPrincipal.Current.Identity.Name);
+            dynamicParametersForDepositPayment.Add("@AmountMoney", Convert.ToInt64(payOrReciveMoneyDto.AmountMoney.Replace(",", "")));
+            dynamicParametersForDepositPayment.Add("@Description", payOrReciveMoneyDto.Description);
+            dynamicParametersForDepositPayment.Add("@PersianDate", receivce.PersianDate);
+            dynamicParametersForDepositPayment.Add("@IsRecive", true);
+            dynamicParametersForDepositPayment.Add("@FirstExtraProperty", payOrReciveMoneyDto.IsCashe);
             await _receivceOrPayMoneyRepository.UpdateEntityAsync("ReciveOrPayMoneyStoreProcedure", dynamicParametersForDepositPayment);
             return payOrReciveMoneyDto;
         }

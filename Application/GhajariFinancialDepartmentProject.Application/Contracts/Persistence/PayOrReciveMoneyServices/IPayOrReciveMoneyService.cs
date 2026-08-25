@@ -6,10 +6,13 @@ namespace GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Pa
     public interface IPayOrReciveMoneyService
     {
         Task<List<ReceivceOrPayMoney>> GetAllPaysForToday();
-        Task<List<ReceivceOrPayMoney>> GetAllRecivesForToday();
         Task<PayOrReciveMoneyDto> CreatePayMoney(PayOrReciveMoneyDto payOrReciveMoneyDto);
         Task<PayOrReciveMoneyDto> EditPayMoney(PayOrReciveMoneyDto payOrReciveMoneyDto);
         Task<PayOrReciveMoneyDto> DeletePayMoney(PayOrReciveMoneyDto payOrReciveMoneyDto);
 
+        Task<List<ReceivceOrPayMoney>> GetAllRecivesForToday();
+        Task<PayOrReciveMoneyDto> CreateReciveMoney(PayOrReciveMoneyDto payOrReciveMoneyDto);
+        Task<PayOrReciveMoneyDto> EditReciveMoney(PayOrReciveMoneyDto payOrReciveMoneyDto);
+        Task<PayOrReciveMoneyDto> DeleteReciveMoney(PayOrReciveMoneyDto payOrReciveMoneyDto);
     }
 }
