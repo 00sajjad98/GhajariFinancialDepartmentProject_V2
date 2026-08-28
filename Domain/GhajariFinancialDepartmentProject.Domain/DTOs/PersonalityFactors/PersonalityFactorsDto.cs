@@ -6,5 +6,6 @@
         public string CustomerName { get; set; }
         public long Price { get; set; }
         public string PeykName { get; set; }
+        public string  PeykId { get; set; }
     }
 }

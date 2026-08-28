@@ -9,6 +9,7 @@ using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Permis
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PermissionDetailServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PersonalityFactorsServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykDebtorOrCreditorServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykSettlementService;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PiazServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.UserPermissionServices;
@@ -24,6 +25,7 @@ using GhajariFinancialDepartmentProject.Persistence.Repositories.PermissionConne
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PermissionDetailServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PersonalityFactorServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykDebtorOrCreditorServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlementService;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PiazServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.UserPermissionServices;
@@ -68,6 +70,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.IOC
             services.AddScoped<IDepositService, DepositService>();
             services.AddScoped<IPersonalityFactors, PersonalityFactorService>();
             services.AddScoped<ICustomerDebtReciveService, CustomerDebtReciveService>();
+            services.AddScoped<IPeykService, PeykService>();
 
             return services;
         }

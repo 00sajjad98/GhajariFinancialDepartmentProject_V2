@@ -1,0 +1,49 @@
+﻿using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykSettlementService;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GhajariFinancialDepartmentProject.Api.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class PeykSettlementController : ControllerBase
+    {
+        private readonly IPeykService _peykService;
+        private readonly IPeykSettlementService _peykSettlementService;
+
+        public PeykSettlementController(IPeykService peykService, IPeykSettlementService peykSettlementService)
+        {
+            _peykService = peykService;
+            _peykSettlementService = peykSettlementService;
+        }
+
+        #region [HTTP Get Show Today Peyks]
+
+        [HttpGet]
+        public async Task<IActionResult> ShoowTodayPeyks()
+        {
+            return StatusCode(200, await _peykService.ShowTodayPeyks());
+        }
+
+        #endregion
+        #region [HTTP Get New Peyk]
+
+        [HttpGet]
+        public async Task<IActionResult> FindNewPeyk()
+        {
+            await _peykService.InsertPeykFromPiaz();
+            return RedirectToAction(nameof(ShoowTodayPeyks));
+        }
+
+        #endregion
+        #region [HTTP Get Peyk Settlement]
+
+        [HttpGet("{peykId}")]
+        public async Task<IActionResult> PeykSettlement(string peykId)
+        {
+            return StatusCode(200, await _peykSettlementService.ShowPeykSettlementForThisPeyk(peykId,DateTime.Now));
+        }
+
+        #endregion
+    }
+}

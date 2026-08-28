@@ -8,5 +8,6 @@ namespace GhajariFinancialDepartmentProject.Application.Contracts.Infrastructure
     {
         long TotalPeykFares(List<PeykSettlement> peykSettlements);
         List<PeykFareDto> CreateListOfPeykFare(List<PeykSettlement> peykSettlements,List<Peyk> peyk,List<PiazShops> shops);
+
     }
 }

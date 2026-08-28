@@ -6,6 +6,7 @@ using GhajariFinancialDepartmentProject.Infrastructure.Services.ImageUploadServi
 using GhajariFinancialDepartmentProject.Infrastructure.Services.OnlineSalesServices;
 using GhajariFinancialDepartmentProject.Infrastructure.Services.PersonalityFactorService;
 using GhajariFinancialDepartmentProject.Infrastructure.Services.PeykFareServices;
+using GhajariFinancialDepartmentProject.Infrastructure.Services.PeykSettlementServices;
 using GhajariFinancialDepartmentProject.Infrastructure.Services.PhoneNumberServices;
 using GhajariFinancialDepartmentProject.Infrastructure.Services.POSMachinesSerivces;
 using Microsoft.Extensions.Configuration;
@@ -26,6 +27,7 @@ namespace GhajariFinancialDepartmentProject.Infrastructure.IOC
             services.AddScoped<IPeykFareService, PeykFareService>();
             services.AddScoped<IAdadAvalServiceInfra, AdadAvalServiceInfra>();
             services.AddScoped<IPersonalityFactorServiceInfra, PersonalityFactorServiceInfra>();
+            services.AddScoped<IPeykSettlementServiceInfra, PeykSettlementServiceInfra>();
             return services;
         }
     }

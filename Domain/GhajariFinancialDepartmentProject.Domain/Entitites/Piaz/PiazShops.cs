@@ -3,7 +3,7 @@
     public class PiazShops
     {
         #region Properties
-        public int ShopID { get; set; }
+        public string ShopCode { get; set; }
         public int UserId { get; set; }
         public string FullName { get; set; }
         public string PhoneNumber { get; set; }
@@ -22,6 +22,7 @@
         public int ShopSts { get; set; }
         public int ShopType { get; set; }
         public bool OnlinePay { get; set; }
+        public bool Debtor { get; set; }
 
         #endregion
     }

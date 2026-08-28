@@ -16,7 +16,7 @@ namespace GhajariFinancialDepartmentProject.Infrastructure.Services.OnlineSalesS
                 online.Add(new OnlineSalesDto()
                 {
                     Amount = onlineSale.RoundedWithDeliveryPrice,
-                    Code = onlineSale.ShopID.ToString(),
+                    Code = onlineSale.ShopCode,
                     CustomerName = onlineSale.FullName,
                     PeykName = onlineSale.DelivererName
                 });

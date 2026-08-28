@@ -1,7 +1,12 @@
 ﻿using Dapper;
+using GhajariFinancialDepartmentProject.Application.Contracts.Infrastructure;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.DapperGeneric;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykSettlementService;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PiazServices;
 using GhajariFinancialDepartmentProject.Domain.DTOs.IOC;
+using GhajariFinancialDepartmentProject.Domain.DTOs.PeykSettlement;
 using GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDepartmentEntities;
+using GhajariFinancialDepartmentProject.Domain.Entitites.Piaz;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Options;
 using System.Data;
@@ -12,10 +17,16 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
     {
         private IDbConnection DbConnection { get; set; }
         private readonly string _connectionString;
+        private readonly IDapperGenericRepository<Peyk> _peykDapperGenericRepository;
+        private readonly IOrdersFromPiazService _ordersFromPiazService;
+        private readonly IPeykSettlementServiceInfra _peykSettlementServiceInfra;
 
-        public PeykSettlementService(IOptions<ConnectionStringModelForIOC> connectionString)
+        public PeykSettlementService(IOptions<ConnectionStringModelForIOC> connectionString, IDapperGenericRepository<Peyk> peykDapperGenericRepository, IOrdersFromPiazService ordersFromPiazService, IPeykSettlementServiceInfra peykSettlementServiceInfra)
         {
             _connectionString = connectionString.Value.DefaultConnection;
+            _peykDapperGenericRepository = peykDapperGenericRepository;
+            _ordersFromPiazService = ordersFromPiazService;
+            _peykSettlementServiceInfra = peykSettlementServiceInfra;
         }
 
         public async Task<bool> IsSettlement(string peykId)
@@ -40,7 +51,6 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
                 throw new Exception(exception.Message);
             }
         }
-
         public async Task<PeykSettlement> PeykSettlement(string peykId)
         {
             try
@@ -65,7 +75,6 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
                 throw new Exception(exception.Message);
             }
         }
-
         public async Task<List<CustomerDebtPayment>> CustomerDebtPayment(string peykId, string dateCreated)
         {
             try
@@ -81,7 +90,6 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
                 throw new Exception(exception.Message);
             }
         }
-
         public async Task<List<CustomerDebtRecive>> CustomerDebtReciveStoreProcedure(string peykId, string dateCreated)
         {
             try
@@ -97,7 +105,6 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
                 throw new Exception(exception.Message);
             }
         }
-
         public async Task<List<PeykSettlement>> PeykSettlementForToday()
         {
             try
@@ -112,6 +119,13 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
             {
                 throw new Exception(exception.Message);
             }
+        }
+        public async Task<ShowPeykSettlementForCreateDto> ShowPeykSettlementForThisPeyk(string peykId, DateTime peykSettlementDate)
+        {
+            Peyk peyk = await _peykDapperGenericRepository.GetEntityByIdAsync<Peyk>("PeykStoreProcedure", peykId);
+            List<PiazShops> OrdersForThisPeyk =
+                await _ordersFromPiazService.GetAllOrdersForThisDateFromPiazShopsWithPeykId(peyk.SepidzId.ToString(), peykSettlementDate.Date.ToString());
+            return await _peykSettlementServiceInfra.CreateDto(OrdersForThisPeyk, peyk, peykSettlementDate);
         }
     }
 }

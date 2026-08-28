@@ -1,4 +1,5 @@
-﻿using GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDepartmentEntities;
+﻿using GhajariFinancialDepartmentProject.Domain.DTOs.PeykSettlement;
+using GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDepartmentEntities;
 
 namespace GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykSettlementService
 {
@@ -9,5 +10,7 @@ namespace GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Pe
         Task<List<CustomerDebtPayment>> CustomerDebtPayment(string peykId, string dateCreated);
         Task<List<CustomerDebtRecive>> CustomerDebtReciveStoreProcedure(string peykId, string dateCreated);
         Task<List<PeykSettlement>> PeykSettlementForToday();
+        Task<ShowPeykSettlementForCreateDto> ShowPeykSettlementForThisPeyk(string peykId,DateTime peykSettlementDate);
+
     }
 }
