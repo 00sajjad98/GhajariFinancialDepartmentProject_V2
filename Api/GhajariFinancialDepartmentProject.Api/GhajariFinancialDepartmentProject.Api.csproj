@@ -25,5 +25,7 @@
     <ProjectReference Include="..\..\Infrastru\GhajariFinancialDepartmentProject.Infrastructure\GhajariFinancialDepartmentProject.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Persistence\GhajariFinancialDepartmentProject.Persistence\GhajariFinancialDepartmentProject.Persistence.csproj" />
   </ItemGroup>
-
+	<PropertyGroup>
+		<NuGetAudit>false</NuGetAudit>
+	</PropertyGroup>
 </Project>

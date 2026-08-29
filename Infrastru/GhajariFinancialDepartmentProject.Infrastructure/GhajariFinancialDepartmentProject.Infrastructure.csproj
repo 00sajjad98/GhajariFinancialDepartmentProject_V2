@@ -14,5 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Application\GhajariFinancialDepartmentProject.Application\GhajariFinancialDepartmentProject.Application.csproj" />
   </ItemGroup>
-
+	<PropertyGroup>
+		<NuGetAudit>false</NuGetAudit>
+	</PropertyGroup>
 </Project>

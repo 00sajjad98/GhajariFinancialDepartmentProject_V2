@@ -10,6 +10,7 @@ using GhajariFinancialDepartmentProject.Domain.Entitites.GhajariSite;
 using GhajariFinancialDepartmentProject.Domain.Entitites.Piaz;
 using System.Text.RegularExpressions;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.DapperGeneric;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.SetPersonalityFactorServices;
 using GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDepartmentEntities;
 
 namespace GhajariFinancialDepartmentProject.Infrastructure.Services.PeykSettlementServices
@@ -17,28 +18,30 @@ namespace GhajariFinancialDepartmentProject.Infrastructure.Services.PeykSettleme
     public class PeykSettlementServiceInfra : IPeykSettlementServiceInfra
     {
         private readonly IDeliverersService _deliverersService;
-        public PeykSettlementServiceInfra(IDeliverersService deliverersService)
+        private readonly ISetPersonalityFactorService _personalityFactorService;
+        public PeykSettlementServiceInfra(IDeliverersService deliverersService, ISetPersonalityFactorService personalityFactorService)
         {
             _deliverersService = deliverersService;
+            _personalityFactorService = personalityFactorService;
         }
 
-        public async Task<ShowPeykSettlementForCreateDto> CreateDto(List<PiazShops> orders,Peyk peyk,DateTime peykSettlementDate)
+        public async Task<ShowPeykSettlementForCreateDto> CreateDto(List<PiazShops> orders, Peyk peyk, DateTime peykSettlementDate)
         {
             ShowPeykSettlementForCreateDto dto = new ShowPeykSettlementForCreateDto()
             {
-                OrderDto = CreateOrderDto(orders),
+                OrderDto = await CreateOrderDto(orders),
                 OnlinePeyments = CreateOnlineOrderDtos(orders),
                 VariziPeyments = CreateDepositForPeykSettlementDtos(orders),
                 NotCounted = CreateNotCountedDtos(orders),
                 Importants = CreateImportantOrderDtos(orders),
-                AmountFare = await AmountFarePeyk(peyk.SepidzId,peykSettlementDate),
+                AmountFare = await AmountFarePeyk(peyk.SepidzId, peykSettlementDate),
                 PeykName = peyk.Name,
                 PeykId = peyk.Id,
             };
             return dto;
         }
 
-        private List<OrderDto> CreateOrderDto(List<PiazShops> orders)
+        private async Task<List<OrderDto>> CreateOrderDto(List<PiazShops> orders)
         {
             List<OrderDto> dto = new List<OrderDto>();
             foreach (PiazShops item in orders)
@@ -51,7 +54,7 @@ namespace GhajariFinancialDepartmentProject.Infrastructure.Services.PeykSettleme
                     Price = Convert.ToInt64(item.RoundedWithDeliveryPrice),
                     Address = item.FullAddress,
                     IsDebt = item.Debtor,
-                    //IsPersonality = (item.Bed != "0" && item.Flag == Convert.ToChar("1")) ? true : false,
+                    IsPersonality = ((_personalityFactorService.FindThisCustomer(item.UserId.ToString()).Result == null) ? false: true),
                     Toz = item.Description
                 });
             }

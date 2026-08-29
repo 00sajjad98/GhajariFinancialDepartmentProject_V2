@@ -12,6 +12,7 @@ using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykDe
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykSettlementService;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PiazServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.SetPersonalityFactorServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.UserPermissionServices;
 using GhajariFinancialDepartmentProject.Persistence.DBContexts;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.AdadAvalService;
@@ -28,6 +29,7 @@ using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykDebtorOrCre
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlementService;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PiazServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.SetPersonalityFactorServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.UserPermissionServices;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -71,6 +73,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.IOC
             services.AddScoped<IPersonalityFactors, PersonalityFactorService>();
             services.AddScoped<ICustomerDebtReciveService, CustomerDebtReciveService>();
             services.AddScoped<IPeykService, PeykService>();
+            services.AddScoped<ISetPersonalityFactorService, SetPersonalityFactorService>();
 
             return services;
         }

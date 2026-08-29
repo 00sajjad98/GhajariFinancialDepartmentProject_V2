@@ -13,5 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Domain\GhajariFinancialDepartmentProject.Domain\GhajariFinancialDepartmentProject.Domain.csproj" />
   </ItemGroup>
-
+	<PropertyGroup>
+		<NuGetAudit>false</NuGetAudit>
+	</PropertyGroup>
 </Project>

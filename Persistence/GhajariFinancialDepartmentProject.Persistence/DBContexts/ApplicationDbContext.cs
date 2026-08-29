@@ -78,6 +78,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.DBContexts
         public virtual DbSet<DescriptionOfCashDesk> DescriptionOfCashDesk { get; set; }
         public virtual DbSet<ReturnDeposit> ReturnDeposits { get; set; }
         public virtual DbSet<PeykRightsHistory> PeykRightsHistories { get; set; }
+        public virtual DbSet<SetPersonalityFactor> SetPersonalityFactors{ get; set; }
 
         #endregion
 
