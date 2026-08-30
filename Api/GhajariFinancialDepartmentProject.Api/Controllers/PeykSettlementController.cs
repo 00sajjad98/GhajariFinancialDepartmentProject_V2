@@ -1,5 +1,6 @@
 ﻿using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykSettlementService;
+using GhajariFinancialDepartmentProject.Domain.DTOs.PeykSettlement;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GhajariFinancialDepartmentProject.Api.Controllers
@@ -42,6 +43,16 @@ namespace GhajariFinancialDepartmentProject.Api.Controllers
         public async Task<IActionResult> PeykSettlement(string peykId)
         {
             return StatusCode(200, await _peykSettlementService.ShowPeykSettlementForThisPeyk(peykId,DateTime.Now));
+        }
+
+        #endregion
+        #region [HTTP POST Peyk Settlement
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(FinalPeykSettlementDto finalPeykSettlementDto)
+        {
+            return StatusCode(200, await _peykSettlementService.InsertFinalPeykSettlementToDbAsnyc(finalPeykSettlementDto,DateTime.Now));
         }
 
         #endregion

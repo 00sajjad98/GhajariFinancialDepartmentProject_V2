@@ -10,6 +10,13 @@ using GhajariFinancialDepartmentProject.Domain.Entitites.Piaz;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Options;
 using System.Data;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PayOrReciveMoneyServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PersonalityFactorsServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykDebtPaymentServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykDebtReciveServices;
+using GhajariFinancialDepartmentProject.Domain.DTOs.PayOrReciveMoney;
+using GhajariFinancialDepartmentProject.Domain.DTOs.PeykDebtPayment;
+using GhajariFinancialDepartmentProject.Domain.DTOs.PeykDebtRecive;
 
 namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlementService
 {
@@ -20,13 +27,22 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
         private readonly IDapperGenericRepository<Peyk> _peykDapperGenericRepository;
         private readonly IOrdersFromPiazService _ordersFromPiazService;
         private readonly IPeykSettlementServiceInfra _peykSettlementServiceInfra;
+        private readonly IPersonalityFactors _personalityFactors;
+        private readonly IPeykDebtPaymentService _peykDebtPaymentService;
+        private readonly IPayOrReciveMoneyService _payOrReciveMoneyService;
+        private readonly IPeykDebtReciveService _peykDebtReciveService;
 
-        public PeykSettlementService(IOptions<ConnectionStringModelForIOC> connectionString, IDapperGenericRepository<Peyk> peykDapperGenericRepository, IOrdersFromPiazService ordersFromPiazService, IPeykSettlementServiceInfra peykSettlementServiceInfra)
+        public PeykSettlementService(IOptions<ConnectionStringModelForIOC> connectionString, IDapperGenericRepository<Peyk> peykDapperGenericRepository, IOrdersFromPiazService ordersFromPiazService, IPeykSettlementServiceInfra peykSettlementServiceInfra, IPersonalityFactors personalityFactors,
+            IPeykDebtPaymentService peykDebtPaymentService, IPayOrReciveMoneyService payOrReciveMoneyService, IPeykDebtReciveService peykDebtReciveService)
         {
             _connectionString = connectionString.Value.DefaultConnection;
             _peykDapperGenericRepository = peykDapperGenericRepository;
             _ordersFromPiazService = ordersFromPiazService;
             _peykSettlementServiceInfra = peykSettlementServiceInfra;
+            _personalityFactors = personalityFactors;
+            _peykDebtPaymentService = peykDebtPaymentService;
+            _payOrReciveMoneyService = payOrReciveMoneyService;
+            _peykDebtReciveService = peykDebtReciveService;
         }
 
         public async Task<bool> IsSettlement(string peykId)
@@ -126,6 +142,56 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
             List<PiazShops> OrdersForThisPeyk =
                 await _ordersFromPiazService.GetAllOrdersForThisDateFromPiazShopsWithPeykId(peyk.SepidzId.ToString(), peykSettlementDate.Date.ToString());
             return await _peykSettlementServiceInfra.CreateDto(OrdersForThisPeyk, peyk, peykSettlementDate);
+        }
+        public async Task<FinalPeykSettlementDto> InsertFinalPeykSettlementToDbAsnyc(FinalPeykSettlementDto finalPeykSettlementDto, DateTime peykSettlementDate)
+        {
+            Peyk peyk = await _peykDapperGenericRepository.GetEntityByIdAsync<Peyk>("PeykStoreProcedure",finalPeykSettlementDto.PeykId);
+            List<PiazShops> OrdersForThisPeyk = 
+                await _ordersFromPiazService.GetAllOrdersForThisDateFromPiazShopsWithPeykId(peyk.SepidzId.ToString(),DateTime.Now.Date.ToString());
+            string peykSettlementId = Guid.NewGuid().ToString();
+
+            if (finalPeykSettlementDto.PersonalityFactor.Any())
+            {
+                List<PersonalityFactorInternal> personalityFactors = await _personalityFactors.CreatePersonalityFactorDto(finalPeykSettlementDto.PersonalityFactor, OrdersForThisPeyk, peyk.Id, peykSettlementId);
+            }
+
+            if (finalPeykSettlementDto.PeykDebtPayment != "0")
+            {
+                await _peykDebtPaymentService.CreatePeykDebtPayment(new PeykDebtPaymentDto()
+                {
+                    PeykName = peyk.Name,
+                    PeykId = peyk.Id,
+                    AmountPayment = finalPeykSettlementDto.PeykDebtPayment
+                });
+
+                await _payOrReciveMoneyService.CreatePayMoney(new PayOrReciveMoneyDto()
+                {
+                    AmountMoney = finalPeykSettlementDto.PeykDebtPayment,
+                    Description = $"پرداخت بدهی به آقای {peyk.Name}",
+                    IsCashe = "",
+                    PeykId = peyk.Id,
+                });
+            }
+
+            if (finalPeykSettlementDto.PeykDebtRecive !="0")
+            {
+                await _peykDebtReciveService.CreatePeykDebtRecive(new PeykDebtReciveDto()
+                {
+                    PeykName = peyk.Name,
+                    PeykId = peyk.Id,
+                    AmountPayment = finalPeykSettlementDto.PeykDebtRecive
+                });
+
+                await _payOrReciveMoneyService.CreateReciveMoney(new PayOrReciveMoneyDto()
+                {
+                    AmountMoney = finalPeykSettlementDto.PeykDebtPayment,
+                    Description = $"دریافت بدهی از آقای {peyk.Name}",
+                    IsCashe = "",
+                    PeykId = peyk.Id,
+                });
+            }
+      
+            return finalPeykSettlementDto;
         }
     }
 }

@@ -12,7 +12,7 @@
         public int HaveALunch { get; set; }
         public List<ReciveMoneyInternal> ReciveMonies { get; set; }
         public List<PayMoneyInternal> PayMoneis { get; set; }
-        public List<string> PersonalityFactorCodes { get; set; }
+        public List<PersonalityFactorInternal> PersonalityFactor { get; set; }
         public List<string> SamanBank1 { get; set; }
         public List<string> SamanBank2 { get; set; }
         public string POSName { get; set; }
@@ -23,7 +23,7 @@
         public string OverPay { get; set; }
         public string AmountCash { get; set; }
         public List<string> DeletedVarizi { get; set; }
-        public List<CustomerDebtInternal> CustomerDebts  { get; set; }
+        public List<CustomerDebtInternal> CustomerDebts { get; set; }
         public List<CustomerCreditorInternal> CustomerCreditors { get; set; }
         public List<string> ZoodpazSalesAmount { get; set; }
         public List<ExtraDepositInternal> ExtraDeposits { get; set; }
@@ -36,36 +36,49 @@
         public List<string> ReviceMoney_CustomerId { get; set; }
         public List<string> ReviceMoney_Description { get; set; }
     }
+
     public class PayMoneyInternal
     {
         public List<string> PayMoney_Amount { get; set; }
         public List<string> PayMoney_CustomerId { get; set; }
         public List<string> PayMoney_Description { get; set; }
     }
+
     public class BuySomethingbByPeykInternal
     {
         public List<string> BuySomethingbByPeyk_Amount { get; set; }
         public List<string> BuySomethingbByPeyk_Description { get; set; }
     }
+
     public class CustomerDebtInternal
     {
         public List<string> CustomerDebt_Amount { get; set; }
         public List<string> CustomerDebt_CustomerId { get; set; }
     }
+
     public class CustomerCreditorInternal
     {
         public List<string> CustomerCreditor_Amount { get; set; }
         public List<string> CustomerCreditor_CustomerId { get; set; }
     }
+
     public class ExtraDepositInternal
     {
         public List<string> ExtraDeposit_Amount { get; set; }
         public List<string> ExtraDeposit_CustomerId { get; set; }
     }
+
     public class ReturnDepositInternal
     {
         public List<string> ReturnDeposit_Amount { get; set; }
         public List<string> ReturnDeposit_CustomerId { get; set; }
     }
-}
 
+    public class PersonalityFactorInternal
+    {
+        public string CustomerId { get; set; }
+        public string CustomerName { get; set; }
+        public string Price { get; set; }
+        public int PiazshopCode { get; set; }
+    }
+}

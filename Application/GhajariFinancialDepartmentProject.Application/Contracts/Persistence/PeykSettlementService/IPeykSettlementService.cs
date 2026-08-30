@@ -11,6 +11,7 @@ namespace GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Pe
         Task<List<CustomerDebtRecive>> CustomerDebtReciveStoreProcedure(string peykId, string dateCreated);
         Task<List<PeykSettlement>> PeykSettlementForToday();
         Task<ShowPeykSettlementForCreateDto> ShowPeykSettlementForThisPeyk(string peykId,DateTime peykSettlementDate);
+        Task<FinalPeykSettlementDto> InsertFinalPeykSettlementToDbAsnyc(FinalPeykSettlementDto finalPeykSettlementDto , DateTime peykSettlementDate);
 
     }
 }

@@ -1,5 +1,6 @@
 ﻿using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.AdadAvalService;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.CashDeskService;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.CustomerCreditorOrDebtorServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.CustomerDebtReciveService;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Deposit;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.DepositPaymentServices;
@@ -9,6 +10,8 @@ using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Permis
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PermissionDetailServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PersonalityFactorsServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykDebtorOrCreditorServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykDebtPaymentServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykDebtReciveServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykSettlementService;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PiazServices;
@@ -17,6 +20,7 @@ using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.UserPe
 using GhajariFinancialDepartmentProject.Persistence.DBContexts;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.AdadAvalService;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.ChashDeskService;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.CustomerCreditorOrDebtorServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.CustomerDebtReciveServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.Deposit;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.DepositPaymentServices;
@@ -26,6 +30,8 @@ using GhajariFinancialDepartmentProject.Persistence.Repositories.PermissionConne
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PermissionDetailServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PersonalityFactorServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykDebtorOrCreditorServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykDebtPaymentServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykDebtReciveServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlementService;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PiazServices;
@@ -74,6 +80,9 @@ namespace GhajariFinancialDepartmentProject.Persistence.IOC
             services.AddScoped<ICustomerDebtReciveService, CustomerDebtReciveService>();
             services.AddScoped<IPeykService, PeykService>();
             services.AddScoped<ISetPersonalityFactorService, SetPersonalityFactorService>();
+            services.AddScoped<ICustomerCreditorOrDebtorService, CustomerCreditorOrDebtorService>();
+            services.AddScoped<IPeykDebtPaymentService, PeykDebtPaymentService>();
+            services.AddScoped<IPeykDebtReciveService, PeykDebtReciveService>();
 
             return services;
         }

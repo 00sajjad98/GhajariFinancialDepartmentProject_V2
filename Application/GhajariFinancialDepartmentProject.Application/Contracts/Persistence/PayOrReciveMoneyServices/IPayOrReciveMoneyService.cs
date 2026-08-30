@@ -1,4 +1,5 @@
 ﻿using GhajariFinancialDepartmentProject.Domain.DTOs.PayOrReciveMoney;
+using GhajariFinancialDepartmentProject.Domain.DTOs.PeykSettlement;
 using GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDepartmentEntities;
 
 namespace GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PayOrReciveMoneyServices
