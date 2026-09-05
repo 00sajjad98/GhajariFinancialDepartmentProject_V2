@@ -10,6 +10,7 @@ using GhajariFinancialDepartmentProject.Domain.Entitites.Piaz;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Options;
 using System.Data;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.CustomerCreditorOrDebtorServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PayOrReciveMoneyServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PersonalityFactorsServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykDebtPaymentServices;
@@ -31,9 +32,11 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
         private readonly IPeykDebtPaymentService _peykDebtPaymentService;
         private readonly IPayOrReciveMoneyService _payOrReciveMoneyService;
         private readonly IPeykDebtReciveService _peykDebtReciveService;
+        private readonly ICustomerCreditorOrDebtorService _customerCreditorOrDebtorService;
 
         public PeykSettlementService(IOptions<ConnectionStringModelForIOC> connectionString, IDapperGenericRepository<Peyk> peykDapperGenericRepository, IOrdersFromPiazService ordersFromPiazService, IPeykSettlementServiceInfra peykSettlementServiceInfra, IPersonalityFactors personalityFactors,
-            IPeykDebtPaymentService peykDebtPaymentService, IPayOrReciveMoneyService payOrReciveMoneyService, IPeykDebtReciveService peykDebtReciveService)
+            IPeykDebtPaymentService peykDebtPaymentService, IPayOrReciveMoneyService payOrReciveMoneyService, IPeykDebtReciveService peykDebtReciveService,
+            ICustomerCreditorOrDebtorService customerCreditorOrDebtorService)
         {
             _connectionString = connectionString.Value.DefaultConnection;
             _peykDapperGenericRepository = peykDapperGenericRepository;
@@ -43,6 +46,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
             _peykDebtPaymentService = peykDebtPaymentService;
             _payOrReciveMoneyService = payOrReciveMoneyService;
             _peykDebtReciveService = peykDebtReciveService;
+            _customerCreditorOrDebtorService = customerCreditorOrDebtorService;
         }
 
         public async Task<bool> IsSettlement(string peykId)
@@ -145,9 +149,9 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
         }
         public async Task<FinalPeykSettlementDto> InsertFinalPeykSettlementToDbAsnyc(FinalPeykSettlementDto finalPeykSettlementDto, DateTime peykSettlementDate)
         {
-            Peyk peyk = await _peykDapperGenericRepository.GetEntityByIdAsync<Peyk>("PeykStoreProcedure",finalPeykSettlementDto.PeykId);
-            List<PiazShops> OrdersForThisPeyk = 
-                await _ordersFromPiazService.GetAllOrdersForThisDateFromPiazShopsWithPeykId(peyk.SepidzId.ToString(),DateTime.Now.Date.ToString());
+            Peyk peyk = await _peykDapperGenericRepository.GetEntityByIdAsync<Peyk>("PeykStoreProcedure", finalPeykSettlementDto.PeykId);
+            List<PiazShops> OrdersForThisPeyk =
+                await _ordersFromPiazService.GetAllOrdersForThisDateFromPiazShopsWithPeykId(peyk.SepidzId.ToString(), DateTime.Now.Date.ToString());
             string peykSettlementId = Guid.NewGuid().ToString();
 
             if (finalPeykSettlementDto.PersonalityFactor.Any())
@@ -173,7 +177,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
                 });
             }
 
-            if (finalPeykSettlementDto.PeykDebtRecive !="0")
+            if (finalPeykSettlementDto.PeykDebtRecive != "0")
             {
                 await _peykDebtReciveService.CreatePeykDebtRecive(new PeykDebtReciveDto()
                 {
@@ -190,7 +194,17 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlem
                     PeykId = peyk.Id,
                 });
             }
-      
+
+            if (finalPeykSettlementDto.CustomerCreditors.Any())
+            {
+                await _customerCreditorOrDebtorService.CreateCustomerCreditor(finalPeykSettlementDto.CustomerCreditors, peyk.Id, peykSettlementId);
+            }
+
+            if (finalPeykSettlementDto.CustomerDebts.Any())
+            {
+                await _customerCreditorOrDebtorService.CreateCustomerDebtor(finalPeykSettlementDto.CustomerDebts, peyk.Id, peykSettlementId);
+            }
+
             return finalPeykSettlementDto;
         }
     }

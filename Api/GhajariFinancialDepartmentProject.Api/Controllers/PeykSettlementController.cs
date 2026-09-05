@@ -46,7 +46,7 @@ namespace GhajariFinancialDepartmentProject.Api.Controllers
         }
 
         #endregion
-        #region [HTTP POST Peyk Settlement
+        #region [HTTP POST Peyk Settlement]
 
         [HttpPost]
         [ValidateAntiForgeryToken]
