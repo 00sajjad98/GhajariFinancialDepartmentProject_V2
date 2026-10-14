@@ -1,9 +1,13 @@
 ﻿using System.Security.Claims;
 using Dapper;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.DapperGeneric;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PayOrReciveMoneyServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykDebtorOrCreditorServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykSettlementService;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PiazServices;
+using GhajariFinancialDepartmentProject.Domain.DTOs.PayOrReciveMoney;
+using GhajariFinancialDepartmentProject.Domain.DTOs.PeykCreditorOrDebtor;
 using GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDepartmentEntities;
 using GhajariFinancialDepartmentProject.Domain.Entitites.Piaz;
 
@@ -15,12 +19,16 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykService
         private readonly IDapperGenericRepository<Peyk> _peykDapperGenericRepository;
         private readonly IPeykSettlementService _peykSettlementService;
         private readonly IDeliverersService _deliverersService;
-        public PeykService(IOrdersFromPiazService ordersFromPiazService, IDapperGenericRepository<Peyk> peykDapperGenericRepository, IPeykSettlementService peykSettlementService, IDeliverersService deliverersService)
+        private readonly IPayOrReciveMoneyService _payOrReciveMoneyService;
+        private readonly IPeykDebtorOrCreditor _peykDebtorOrCreditor;
+        public PeykService(IOrdersFromPiazService ordersFromPiazService, IDapperGenericRepository<Peyk> peykDapperGenericRepository, IPeykSettlementService peykSettlementService, IDeliverersService deliverersService, IPeykDebtorOrCreditor peykDebtorOrCreditor, IPayOrReciveMoneyService payOrReciveMoneyService)
         {
             _ordersFromPiazService = ordersFromPiazService;
             _peykDapperGenericRepository = peykDapperGenericRepository;
             _peykSettlementService = peykSettlementService;
             _deliverersService = deliverersService;
+            _payOrReciveMoneyService = payOrReciveMoneyService;
+            _peykDebtorOrCreditor = peykDebtorOrCreditor;
         }
 
         public async Task<List<Peyk>> ShowTodayPeyks()
@@ -56,7 +64,6 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykService
             }
             return showPeyks;
         }
-
         public async Task InsertPeykFromPiaz()
         {
             List<PiazDelivers> piazDeliversList = await _deliverersService.GetAllDeliverersAsync();
@@ -84,6 +91,33 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.PeykService
                 }
             }
 
+        }
+        public async Task<PeykCreditorOrDebtorDTO> CreatePeykCreditorOrDebtor(PeykCreditorOrDebtorDTO dto)
+        {
+            await _peykDebtorOrCreditor.InsertEntity(dto);
+
+            Peyk peyk = await _peykDapperGenericRepository.GetEntityByIdAsync<Peyk>("PeykStoreProcedure", dto.PeykId);
+
+            if (dto.IsDebtor)
+            {
+                await _payOrReciveMoneyService.CreatePayMoney(new PayOrReciveMoneyDto()
+                {
+                    PeykId = dto.PeykId,
+                    AmountMoney = dto.Amount,
+                    Description = peyk.Name + "بدهکار شد "
+                });
+            }
+
+            else
+            {
+                await _payOrReciveMoneyService.CreateReciveMoney(new PayOrReciveMoneyDto()
+                {
+                    PeykId = dto.PeykId,
+                    AmountMoney = dto.Amount,
+                    Description = peyk.Name + "طلب کار شد "
+                });
+            }
+            return dto;
         }
     }
 }

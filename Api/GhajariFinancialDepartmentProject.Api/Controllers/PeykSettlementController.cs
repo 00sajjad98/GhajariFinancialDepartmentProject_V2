@@ -1,5 +1,6 @@
 ﻿using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykSettlementService;
+using GhajariFinancialDepartmentProject.Domain.DTOs.PeykCreditorOrDebtor;
 using GhajariFinancialDepartmentProject.Domain.DTOs.PeykSettlement;
 using Microsoft.AspNetCore.Mvc;
 
@@ -37,13 +38,13 @@ namespace GhajariFinancialDepartmentProject.Api.Controllers
         }
 
         #endregion
-      
+
         #region [HTTP Get Peyk Settlement]
 
         [HttpGet("{peykId}")]
         public async Task<IActionResult> PeykSettlement(string peykId)
         {
-            return StatusCode(200, await _peykSettlementService.ShowPeykSettlementForThisPeyk(peykId,DateTime.Now));
+            return StatusCode(200, await _peykSettlementService.ShowPeykSettlementForThisPeyk(peykId, DateTime.Now));
         }
 
         #endregion
@@ -53,7 +54,7 @@ namespace GhajariFinancialDepartmentProject.Api.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(FinalPeykSettlementDto finalPeykSettlementDto)
         {
-            return StatusCode(200, await _peykSettlementService.InsertFinalPeykSettlementToDbAsnyc(finalPeykSettlementDto,DateTime.Now));
+            return StatusCode(200, await _peykSettlementService.InsertFinalPeykSettlementToDbAsnyc(finalPeykSettlementDto, DateTime.Now));
         }
 
         #endregion
@@ -68,14 +69,26 @@ namespace GhajariFinancialDepartmentProject.Api.Controllers
 
         #endregion
         #region [HTTP Post Update Peyk Settlement]
-        
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(FinalPeykSettlementDto finalPeykSettlementDto)
         {
-            return 
+            return
                 StatusCode(200, await _peykSettlementService.UpdateFinalPeykSettlementToDbAsnyc(finalPeykSettlementDto, DateTime.Now));
         }
+        #endregion
+
+        #region Peyk Creditor Or Debtor
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> PeykCreditorOrDebtor(PeykCreditorOrDebtorDTO dto)
+        {
+            await _peykService.CreatePeykCreditorOrDebtor(dto);
+            return StatusCode(200, dto);
+        }
+
         #endregion
     }
 }

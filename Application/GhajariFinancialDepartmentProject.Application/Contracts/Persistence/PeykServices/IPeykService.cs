@@ -1,4 +1,5 @@
-﻿using GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDepartmentEntities;
+﻿using GhajariFinancialDepartmentProject.Domain.DTOs.PeykCreditorOrDebtor;
+using GhajariFinancialDepartmentProject.Domain.Entitites.GhajariFinancialDepartmentEntities;
 
 namespace GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykServices
 {
@@ -6,5 +7,6 @@ namespace GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Pe
     {
         Task<List<Peyk>> ShowTodayPeyks();
         Task InsertPeykFromPiaz();
+        Task<PeykCreditorOrDebtorDTO> CreatePeykCreditorOrDebtor(PeykCreditorOrDebtorDTO dto);
     }
 }
