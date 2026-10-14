@@ -33,6 +33,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.StoreProcedures.PeykDebt
 			                     ELSE IF(@Number_Of_Query = 3) BEGIN INSERT INTO PeykDebtRecives (Id,DateCreated,DateModified,IsHide,DateOfHiding,CreatedDataBy,ModifiedDataBy,FirstExtraProperty,SecondExtraProperty,ThirdExtraProperty,FourthExtraProperty,FifthExtraProperty,PeykId,AmountPayment,PersianDate,Description) VALUES (@Id,@DateCreated,@DateModified,@IsHide,@DateOfHiding,@CreatedDataBy,@ModifiedDataBy,@FirstExtraProperty,@SecondExtraProperty,@ThirdExtraProperty,@FourthExtraProperty,@FifthExtraProperty,@PeykId,@AmountPayment,@PersianDate,@Description) END
 			                     ELSE IF(@Number_Of_Query = 4) BEGIN UPDATE PeykDebtRecives SET  Id=@Id,DateCreated=@DateCreated,DateModified=@DateModified,IsHide=@IsHide,DateOfHiding=@DateOfHiding,CreatedDataBy=@CreatedDataBy,ModifiedDataBy=@ModifiedDataBy,FirstExtraProperty=@FirstExtraProperty,SecondExtraProperty=@SecondExtraProperty,ThirdExtraProperty=@ThirdExtraProperty,FourthExtraProperty=@FourthExtraProperty,FifthExtraProperty=@FifthExtraProperty,PeykId=@PeykId,AmountPayment=@AmountPayment ,PersianDate=@PersianDate,Description = @Description  WHERE Id=@Id END
 			                     ELSE IF(@Number_Of_Query = 5) BEGIN DELETE FROM PeykDebtRecives WHERE  Id=@Id END
+			                     ELSE IF(@Number_Of_Query = 6) BEGIN SELECT * FROM PeykDebtRecives WHERE PeykId=@PeykId AND CONVERT(date, DateCreated) = @DateCreated  END
 			                        ");
         }
 

@@ -34,6 +34,10 @@ namespace GhajariFinancialDepartmentProject.Persistence.StoreProcedures.Customer
 			                     ELSE IF(@Number_Of_Query = 3) BEGIN INSERT INTO CustomerCreditorOrDebtors (Id,DateCreated,DateModified,IsHide,DateOfHiding,CreatedDataBy,ModifiedDataBy,FirstExtraProperty,SecondExtraProperty,ThirdExtraProperty,FourthExtraProperty,FifthExtraProperty,CustomerId,Amount,Description,IsDebtor,IsCheckout,UserId) VALUES (@Id,@DateCreated,@DateModified,@IsHide,@DateOfHiding,@CreatedDataBy,@ModifiedDataBy,@FirstExtraProperty,@SecondExtraProperty,@ThirdExtraProperty,@FourthExtraProperty,@FifthExtraProperty,@CustomerId,@Amount,@Description,@IsDebtor,@IsCheckout,@UserId) END
 			                     ELSE IF(@Number_Of_Query = 4) BEGIN UPDATE CustomerCreditorOrDebtors SET  Id=@Id,DateCreated=@DateCreated,DateModified=@DateModified,IsHide=@IsHide,DateOfHiding=@DateOfHiding,CreatedDataBy=@CreatedDataBy,ModifiedDataBy=@ModifiedDataBy,FirstExtraProperty=@FirstExtraProperty,SecondExtraProperty=@SecondExtraProperty,ThirdExtraProperty=@ThirdExtraProperty,FourthExtraProperty=@FourthExtraProperty,FifthExtraProperty=@FifthExtraProperty,CustomerId =@CustomerId ,Amount=@Amount,Description=@Description,IsDebtor=@IsDebtor , IsCheckout = @IsCheckout ,UserId = @UserId  WHERE Id=@Id END
 			                     ELSE IF(@Number_Of_Query = 5) BEGIN DELETE FROM CustomerCreditorOrDebtors WHERE  Id=@Id END
+			                     ELSE IF(@Number_Of_Query = 6) BEGIN SELECT * FROM CustomerCreditorOrDebtors WHERE  IsHide = 'false' AND 
+                                 FirstExtraProperty=@FirstExtraProperty AND SecondExtraProperty=@SecondExtraProperty AND ThirdExtraProperty =@ThirdExtraProperty END
+			                     ELSE IF(@Number_Of_Query = 7) BEGIN SELECT * FROM CustomerCreditorOrDebtors WHERE  IsHide = 'false' AND 
+                                 FirstExtraProperty=@FirstExtraProperty AND SecondExtraProperty=@SecondExtraProperty AND IsDebtor = @IsDebtor END
 			                        ");
         }
 

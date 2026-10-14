@@ -33,6 +33,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.StoreProcedures.PeykBuyS
 			                     ELSE IF(@Number_Of_Query = 3) BEGIN INSERT INTO PeykBuySomething (Id,DateCreated,DateModified,IsHide,DateOfHiding,CreatedDataBy,ModifiedDataBy,FirstExtraProperty,SecondExtraProperty,ThirdExtraProperty,FourthExtraProperty,FifthExtraProperty,PeykId,PeykSettlementId,Amount,PersianDate,Description) VALUES (@Id,@DateCreated,@DateModified,@IsHide,@DateOfHiding,@CreatedDataBy,@ModifiedDataBy,@FirstExtraProperty,@SecondExtraProperty,@ThirdExtraProperty,@FourthExtraProperty,@FifthExtraProperty,@PeykId,@PeykSettlementId,@Amount,@PersianDate,@Description) END
 			                     ELSE IF(@Number_Of_Query = 4) BEGIN UPDATE PeykBuySomething SET  Id=@Id,DateCreated=@DateCreated,DateModified=@DateModified,IsHide=@IsHide,DateOfHiding=@DateOfHiding,CreatedDataBy=@CreatedDataBy,ModifiedDataBy=@ModifiedDataBy,FirstExtraProperty=@FirstExtraProperty,SecondExtraProperty=@SecondExtraProperty,ThirdExtraProperty=@ThirdExtraProperty,FourthExtraProperty=@FourthExtraProperty,FifthExtraProperty=@FifthExtraProperty,PeykId =@PeykId ,PeykSettlementId=@PeykSettlementId,Amount=@Amount,PersianDate=@PersianDate,Description=@Description WHERE Id=@Id END
 			                     ELSE IF(@Number_Of_Query = 5) BEGIN DELETE FROM PeykBuySomething WHERE  Id=@Id END
+			                     ELSE IF(@Number_Of_Query = 6) BEGIN SELECT * FROM PeykBuySomething WHERE  PeykId=@PeykId AND PeykSettlementId=@PeykSettlementId END
 			                        ");
         }
 

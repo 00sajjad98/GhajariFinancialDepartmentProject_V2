@@ -34,6 +34,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.StoreProcedures.Deposit2
 			                     ELSE IF(@Number_Of_Query = 4) BEGIN UPDATE DepositPayment2 SET  Id=@Id,DateCreated=@DateCreated,DateModified=@DateModified,IsHide=@IsHide,DateOfHiding=@DateOfHiding,CreatedDataBy=@CreatedDataBy,ModifiedDataBy=@ModifiedDataBy,FirstExtraProperty=@FirstExtraProperty,SecondExtraProperty=@SecondExtraProperty,ThirdExtraProperty=@ThirdExtraProperty,FourthExtraProperty=@FourthExtraProperty,FifthExtraProperty=@FifthExtraProperty,Amount=@Amount,CustomerId=@CustomerId,ReceptionId=@ReceptionId,Description=@Description  WHERE Id=@Id END
 			                     ELSE IF(@Number_Of_Query = 5) BEGIN DELETE FROM DepositPayment2 WHERE  Id=@Id END
 			                     ELSE IF(@Number_Of_Query = 6) BEGIN SELECT * FROM DepositPayment2 WHERE  CONVERT(date, DateCreated) = @DateCreated END
+			                     ELSE IF(@Number_Of_Query = 7) BEGIN SELECT * FROM DepositPayment2 WHERE  CONVERT(date, DateCreated) = @DateCreated AND CustomerId = @CustomerId END
 
 			                        ");
         }

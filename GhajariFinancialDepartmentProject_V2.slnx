@@ -6,11 +6,11 @@
   <Folder Name="/SRC/Application/">
     <Project Path="Application/GhajariFinancialDepartmentProject.Application/GhajariFinancialDepartmentProject.Application.csproj" />
   </Folder>
-  <Folder Name="/SRC/Domain/">
-    <Project Path="Domain/GhajariFinancialDepartmentProject.Domain/GhajariFinancialDepartmentProject.Domain.csproj" />
-  </Folder>
   <Folder Name="/SRC/Infrastructure/">
     <Project Path="Infrastru/GhajariFinancialDepartmentProject.Infrastructure/GhajariFinancialDepartmentProject.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/SRC/Infrastructure/Domain/">
+    <Project Path="Domain/GhajariFinancialDepartmentProject.Domain/GhajariFinancialDepartmentProject.Domain.csproj" />
   </Folder>
   <Folder Name="/SRC/Persistence/">
     <Project Path="Persistence/GhajariFinancialDepartmentProject.Persistence/GhajariFinancialDepartmentProject.Persistence.csproj" />

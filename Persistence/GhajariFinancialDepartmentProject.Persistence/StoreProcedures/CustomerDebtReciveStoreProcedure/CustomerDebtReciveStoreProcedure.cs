@@ -40,6 +40,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.StoreProcedures.Customer
 								 ELSE IF(@Number_Of_Query = 6) BEGIN SELECT * FROM CustomerDebtRecives WHERE  PeykId=@PeykId AND CONVERT(date, DateCreated) = @DateCreated END
                                  ELSE IF(@Number_Of_Query = 7) BEGIN SELECT * FROM CustomerDebtRecives WHERE CONVERT(date, DateCreated) = @DateCreated END
                                  ELSE IF(@Number_Of_Query = 8) BEGIN SELECT * FROM CustomerDebtRecives WHERE SecondExtraProperty=@SecondExtraProperty  END
+                                 ELSE IF(@Number_Of_Query = 9) BEGIN SELECT * FROM CustomerDebtRecives WHERE  PeykId=@PeykId AND PeykSettlementId=@PeykSettlementId END
 
 			                        ");
         }

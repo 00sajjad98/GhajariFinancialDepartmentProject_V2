@@ -8,5 +8,6 @@ namespace GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Pe
     {
         Task<List<PersonalityFatctors>> GetPersonalityFatctorsAsync(DateTime date);
         Task<List<PersonalityFactorInternal>> CreatePersonalityFactorDto(List<PersonalityFactorInternal> dtos , List<PiazShops> orders,string peykId, string peykSettlemntId);
+        Task<List<PersonalityFactorInternal>> UpdatePersonalityFactorDto(List<PersonalityFactorInternal> dtos , List<PiazShops> orders,string peykId, string peykSettlemntId);
     }
 }

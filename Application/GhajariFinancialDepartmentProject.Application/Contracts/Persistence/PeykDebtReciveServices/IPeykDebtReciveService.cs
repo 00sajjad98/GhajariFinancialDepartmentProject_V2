@@ -5,5 +5,6 @@ namespace GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Pe
     public interface IPeykDebtReciveService
     {
         Task CreatePeykDebtRecive(PeykDebtReciveDto dto);
+        Task UpdatePeykDebtRecive(PeykDebtReciveDto dto);
     }
 }

@@ -35,6 +35,8 @@ namespace GhajariFinancialDepartmentProject.Persistence.StoreProcedures.ReciveOr
 			                     ELSE IF(@Number_Of_Query = 5) BEGIN DELETE FROM ReceivceOrPayMonies WHERE  Id=@Id END
 								 ELSE IF(@Number_Of_Query = 6) BEGIN SELECT * FROM ReceivceOrPayMonies WHERE IsHide = 'false' AND IsRecive = 'false' AND CONVERT(date, DateCreated) = @DateCreated  END
 								 ELSE IF(@Number_Of_Query = 7) BEGIN SELECT * FROM ReceivceOrPayMonies WHERE IsHide = 'false' AND IsRecive = 'true' AND CONVERT(date, DateCreated) = @DateCreated  END
+		                           ELSE IF(@Number_Of_Query = 8) BEGIN SELECT * FROM ReceivceOrPayMonies WHERE IsHide = 'false' AND IsRecive = 'false' AND CONVERT(date, DateCreated) = @DateCreated AND FourthExtraProperty =@FourthExtraProperty  END
+                                 ELSE IF(@Number_Of_Query = 9) BEGIN SELECT * FROM ReceivceOrPayMonies WHERE IsHide = 'false' AND IsRecive = 'true' AND CONVERT(date, DateCreated) = @DateCreated AND FourthExtraProperty =@FourthExtraProperty  END
 
 			                        ");
         }

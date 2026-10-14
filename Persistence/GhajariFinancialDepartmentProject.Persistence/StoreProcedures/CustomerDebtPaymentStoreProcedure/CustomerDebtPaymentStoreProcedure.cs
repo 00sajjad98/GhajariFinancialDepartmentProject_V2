@@ -38,6 +38,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.StoreProcedures.Customer
 			                     ELSE IF(@Number_Of_Query = 4) BEGIN UPDATE CustomerDebtPayments SET  Id=@Id,DateCreated=@DateCreated,DateModified=@DateModified,IsHide=@IsHide,DateOfHiding=@DateOfHiding,CreatedDataBy=@CreatedDataBy,ModifiedDataBy=@ModifiedDataBy,FirstExtraProperty=@FirstExtraProperty,SecondExtraProperty=@SecondExtraProperty,ThirdExtraProperty=@ThirdExtraProperty,FourthExtraProperty=@FourthExtraProperty,FifthExtraProperty=@FifthExtraProperty,PeykId=@PeykId,SepidzId=@SepidzId,CustomerId=@CustomerId,CustomerName=@CustomerName,AmountPayment=@AmountPayment,PersianDate=@PersianDate,PaymentMethod=@PaymentMethod,PeykSettlementId=@PeykSettlementId WHERE Id=@Id END
 			                     ELSE IF(@Number_Of_Query = 5) BEGIN DELETE FROM CustomerDebtPayments WHERE  Id=@Id END
 								 ELSE IF(@Number_Of_Query = 6) BEGIN SELECT * FROM CustomerDebtPayments WHERE  PeykId=@PeykId AND CONVERT(date, DateCreated) = @DateCreated END
+                                    ELSE IF(@Number_Of_Query = 7) BEGIN SELECT * FROM CustomerDebtPayments WHERE PeykId=@PeykId AND PeykSettlementId= @PeykSettlementId END		
 			                        ");
         }
 

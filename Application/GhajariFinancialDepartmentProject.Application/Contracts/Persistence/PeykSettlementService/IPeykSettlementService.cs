@@ -12,6 +12,7 @@ namespace GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Pe
         Task<List<PeykSettlement>> PeykSettlementForToday();
         Task<ShowPeykSettlementForCreateDto> ShowPeykSettlementForThisPeyk(string peykId,DateTime peykSettlementDate);
         Task<FinalPeykSettlementDto> InsertFinalPeykSettlementToDbAsnyc(FinalPeykSettlementDto finalPeykSettlementDto , DateTime peykSettlementDate);
+        Task<FinalPeykSettlementDto> UpdateFinalPeykSettlementToDbAsnyc(FinalPeykSettlementDto finalPeykSettlementDto , DateTime peykSettlementDate);
 
     }
 }

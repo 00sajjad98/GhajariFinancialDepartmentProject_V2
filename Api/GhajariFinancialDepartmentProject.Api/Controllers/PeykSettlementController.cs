@@ -37,6 +37,7 @@ namespace GhajariFinancialDepartmentProject.Api.Controllers
         }
 
         #endregion
+      
         #region [HTTP Get Peyk Settlement]
 
         [HttpGet("{peykId}")]
@@ -55,6 +56,26 @@ namespace GhajariFinancialDepartmentProject.Api.Controllers
             return StatusCode(200, await _peykSettlementService.InsertFinalPeykSettlementToDbAsnyc(finalPeykSettlementDto,DateTime.Now));
         }
 
+        #endregion
+
+        #region [HTTP Get Update Peyk Settlement]
+
+        [HttpGet("Edit/{peykId}")]
+        public async Task<IActionResult> Edit(string peykId)
+        {
+            return StatusCode(200, await _peykSettlementService.ShowPeykSettlementForThisPeyk(peykId, DateTime.Now));
+        }
+
+        #endregion
+        #region [HTTP Post Update Peyk Settlement]
+        
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(FinalPeykSettlementDto finalPeykSettlementDto)
+        {
+            return 
+                StatusCode(200, await _peykSettlementService.UpdateFinalPeykSettlementToDbAsnyc(finalPeykSettlementDto, DateTime.Now));
+        }
         #endregion
     }
 }
