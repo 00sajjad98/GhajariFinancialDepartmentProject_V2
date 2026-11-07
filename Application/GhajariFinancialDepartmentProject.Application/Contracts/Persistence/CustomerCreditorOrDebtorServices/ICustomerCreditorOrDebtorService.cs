@@ -12,5 +12,6 @@ namespace GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Cu
         Task CreateCustomerDebtor(List<CustomerDebtInternal> dtos , string peykId,string peykSettlementId);
         Task UpdateCustomerDebtor(List<CustomerDebtInternal> dtos , string peykId,string peykSettlementId);
         Task<CustomerCreditorOrDebtor> FindCustomerCreditorOrDebtorByPersonalityFactorId(string personalityFactorId, string peykId, string peyksettlementId);
+        Task<List<CustomerCreditorOrDebtor>> GetAllCustomerCreditorOrDebtorForThisDate(DateTime date);
     }
 }

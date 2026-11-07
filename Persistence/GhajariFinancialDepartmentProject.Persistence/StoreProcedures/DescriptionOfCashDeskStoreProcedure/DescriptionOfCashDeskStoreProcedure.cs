@@ -30,6 +30,7 @@ namespace GhajariFinancialDepartmentProject.Persistence.StoreProcedures.Descript
 			                     ELSE IF(@Number_Of_Query = 3) BEGIN INSERT INTO DescriptionOfCashDesk (Id,DateCreated,DateModified,IsHide,DateOfHiding,CreatedDataBy,ModifiedDataBy,FirstExtraProperty,SecondExtraProperty,ThirdExtraProperty,FourthExtraProperty,FifthExtraProperty,Description) VALUES(@Id,@DateCreated,@DateModified,@IsHide,@DateOfHiding,@CreatedDataBy,@ModifiedDataBy,@FirstExtraProperty,@SecondExtraProperty,@ThirdExtraProperty,@FourthExtraProperty,@FifthExtraProperty,@Description) END
 			                     ELSE IF(@Number_Of_Query = 4) BEGIN UPDATE DescriptionOfCashDesk SET  Id=@Id,DateCreated=@DateCreated,DateModified=@DateModified,IsHide=@IsHide,DateOfHiding=@DateOfHiding,CreatedDataBy=@CreatedDataBy,ModifiedDataBy=@ModifiedDataBy,FirstExtraProperty=@FirstExtraProperty,SecondExtraProperty=@SecondExtraProperty,ThirdExtraProperty=@ThirdExtraProperty,FourthExtraProperty=@FourthExtraProperty,FifthExtraProperty=@FifthExtraProperty,Description=@Description WHERE Id=@Id END
 			                     ELSE IF(@Number_Of_Query = 5) BEGIN DELETE FROM DescriptionOfCashDesk WHERE  Id=@Id END
+			                     ELSE IF(@Number_Of_Query = 6) BEGIN SELECT * FROM DescriptionOfCashDesk WHERE CONVERT(date, DateCreated) = @DateCreated END
 			                        ");
         }
 

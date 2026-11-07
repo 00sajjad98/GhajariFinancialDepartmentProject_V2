@@ -6,6 +6,7 @@ using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Custom
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.CustomerDebtReciveService;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.Deposit;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.DepositPaymentServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.DescriptionOfCashDeskServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.ExtraDepositServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.KadriServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PayOrReciveMoneyServices;
@@ -20,6 +21,7 @@ using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PeykSe
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.PiazServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.ReturnDepositService;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.SetPersonalityFactorServices;
+using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.TodayCashServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.UserPermissionServices;
 using GhajariFinancialDepartmentProject.Application.Contracts.Persistence.ZoodPazServices;
 using GhajariFinancialDepartmentProject.Persistence.DBContexts;
@@ -31,6 +33,7 @@ using GhajariFinancialDepartmentProject.Persistence.Repositories.CustomerDebtPay
 using GhajariFinancialDepartmentProject.Persistence.Repositories.CustomerDebtReciveServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.Deposit;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.DepositPaymentServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.DescriptionOfCashDeskServiecs;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.ExtraDepositServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.KadriServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PayOrReciveMoneyServices;
@@ -45,6 +48,7 @@ using GhajariFinancialDepartmentProject.Persistence.Repositories.PeykSettlementS
 using GhajariFinancialDepartmentProject.Persistence.Repositories.PiazServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.ReturnDepositServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.SetPersonalityFactorServices;
+using GhajariFinancialDepartmentProject.Persistence.Repositories.TodayCashServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.UserPermissionServices;
 using GhajariFinancialDepartmentProject.Persistence.Repositories.ZoodPazServices;
 using Microsoft.EntityFrameworkCore;
@@ -98,6 +102,8 @@ namespace GhajariFinancialDepartmentProject.Persistence.IOC
             services.AddScoped<IZoodPazService, ZoodpazService>();
             services.AddScoped<IBuySomethingServices, BuySomethingService>();
             services.AddScoped<ICustomerDebtPaymentService, CustomerDebtPaymentService>();
+            services.AddScoped<IDescriptionOfCashDeskServices, DescriptionOfCashDeskServices>();
+            services.AddScoped<ITodayCashServices, TodayCashServices>();
 
             return services;
         }

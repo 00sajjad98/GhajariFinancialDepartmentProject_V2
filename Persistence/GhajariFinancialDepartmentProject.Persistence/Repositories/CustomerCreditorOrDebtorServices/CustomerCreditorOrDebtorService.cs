@@ -218,5 +218,25 @@ namespace GhajariFinancialDepartmentProject.Persistence.Repositories.CustomerCre
                 throw new Exception(exception.Message);
             }
         }
+
+        public async Task<List<CustomerCreditorOrDebtor>> GetAllCustomerCreditorOrDebtorForThisDate(DateTime date)
+        {
+            try
+            {
+                using (DbConnection = new SqlConnection(_connectionString))
+                {
+                    return DbConnection.QueryAsync<CustomerCreditorOrDebtor>("CustomerDebtorORCreditorStoreProcedure", param: new
+                    {
+                        @Number_Of_Query = 8,
+                        @DateCreated = date,
+                    }, commandType: CommandType.StoredProcedure).Result.ToList();
+
+                }
+            }
+            catch (Exception exception)
+            {
+                throw new Exception(exception.Message);
+            }
+        }
     }
 }

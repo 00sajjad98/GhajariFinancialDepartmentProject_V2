@@ -38,6 +38,8 @@ namespace GhajariFinancialDepartmentProject.Persistence.StoreProcedures.Customer
                                  FirstExtraProperty=@FirstExtraProperty AND SecondExtraProperty=@SecondExtraProperty AND ThirdExtraProperty =@ThirdExtraProperty END
 			                     ELSE IF(@Number_Of_Query = 7) BEGIN SELECT * FROM CustomerCreditorOrDebtors WHERE  IsHide = 'false' AND 
                                  FirstExtraProperty=@FirstExtraProperty AND SecondExtraProperty=@SecondExtraProperty AND IsDebtor = @IsDebtor END
+			                     ELSE IF(@Number_Of_Query = 8) BEGIN SELECT * FROM CustomerCreditorOrDebtors WHERE  IsHide = 'false' AND 
+                               CONVERT(date, DateCreated) = @DateCreated  END
 			                        ");
         }
 
